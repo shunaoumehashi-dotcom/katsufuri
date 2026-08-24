@@ -1,0 +1,2 @@
+# 実際のDB接続情報が入ったファイルは公開しない
+config/database.php

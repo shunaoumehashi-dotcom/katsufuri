@@ -1,0 +1,33 @@
+<?php
+// データベース接続設定（サンプル）
+// このファイルを database.php としてコピーし、実際の値を入力して使ってください。
+// database.php 自体は .gitignore に含めているため、GitHub上には公開されません。
+
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'tb280501db');
+define('DB_USER', 'ここにDBユーザー名を入力');
+define('DB_PASS', 'ここにDBパスワードを入力');
+define('DB_CHARSET', 'utf8mb4');
+
+function get_pdo(): PDO
+{
+    static $pdo = null;
+
+    if ($pdo === null) {
+        $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
+
+        $options = [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ];
+
+        try {
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        } catch (PDOException $e) {
+            die('データベース接続に失敗しました。');
+        }
+    }
+
+    return $pdo;
+}

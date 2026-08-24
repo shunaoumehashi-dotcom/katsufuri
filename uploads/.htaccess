@@ -1,0 +1,5 @@
+# アップロードされた画像フォルダ内でPHPが実行されないようにする（セキュリティ対策）
+# 万が一悪意のあるファイルがアップロードされても、スクリプトとして実行されるのを防ぐ
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+    Require all denied
+</FilesMatch>
